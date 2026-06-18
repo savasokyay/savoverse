@@ -1,0 +1,87 @@
+/* WP-137: the look of the E5 film card (src/ui/components/film_card_e.py), shared by the story page (inlined after story.css) and the main page (a file of assets/). The live Dash app loads every file of assets/:
+   each rule here is scoped to the card (.film-card-e, or the sprite's own class), so it has no effect where no E5 card is. */
+/* ── WP-135 (135c): the film card, design E5 (user decisions of 21.12.2026). Markup: src/ui/components/film_card_e.py; the measures are config.json > film_card > card_e > look, written on :root as --ce-* by CardKit.css();
+   the colours of the tag badges (.tc-N) and the list pills (.lc-N) come after this file. No inline styles: story.js only sets the opacity of the grounds ([data-chip]) and the stars row's font size. ── */
+/* WP-137: the card brings its own text size and line height (the story page's: its body is 12px, its pop-over 1.25). Without them it took the host's, and the main page (14.4px / 1.5) drew it 14-17 px taller. */
+.film-card-e { --pw: var(--ce-pw); box-sizing: border-box; width: var(--ce-w); padding: var(--ce-pad); background: #1c2128; border: 1px solid #30363d; border-radius: 6px; font-size: 12px; line-height: 1.25; }
+.film-card-e a { text-decoration: none; }
+.p-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }      /* the <symbol>s (director's chair, arrow) are defined once in the page, a card draws them with <use> */
+.film-card-e .p-ico { flex: none; }      /* WP-137: scoped, the live app loads this file too */
+/* the head: the poster and the banner (a whole 16:9 picture, the poster has its height), then ONE grid under both */
+.film-card-e .p-row { display: flex; align-items: flex-start; gap: var(--ce-gap); height: var(--ce-bh); }
+.film-card-e .p-pl { display: block; flex: none; width: var(--ce-pw); height: 100%; }
+.film-card-e .p-pl .film-card-poster { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 4px; }
+.film-card-e .p-pl-none { display: flex; align-items: center; justify-content: center; background: #252d37; border-radius: 4px; font-size: 1.5rem; }
+.film-card-e .p-ban { position: relative; flex: none; width: var(--ce-bw); height: 100%; overflow: hidden; border-radius: 4px; background: #252d37; }
+.film-card-e .p-banner { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+/* the texts on the banner: a translucent ground behind each ([data-chip]: transparent until story.js has read the banner's pixels, then its inline rgba), a shadow for the rest */
+.film-card-e .p-top, .film-card-e .p-bot { position: absolute; left: 5px; right: 5px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.9), 0 0 5px rgba(0,0,0,0.65); }
+.film-card-e .p-top { top: 5px; display: flex; align-items: flex-start; gap: 6px; }
+.film-card-e .p-bot { bottom: 5px; display: flex; justify-content: space-between; gap: 8px; font-size: var(--ce-meta); line-height: 1.3; }
+.film-card-e .p-top-l { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; flex: 1 1 auto; }
+.film-card-e [data-chip] { background: rgba(0,0,0,0); border-radius: 3px; padding: 1px 5px; }
+.film-card-e .d-t { display: flex; min-width: 0; max-width: 100%; box-sizing: border-box; font-weight: 600; font-size: var(--ce-name); line-height: 1.3; color: #fff; }
+.film-card-e .d-n { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }      /* the name is cut with "…" before the year is */
+.film-card-e .d-y { flex: none; white-space: nowrap; margin-left: 0.3em; }
+.film-card-e .d-g { display: flex; align-items: center; min-width: 0; max-width: 100%; box-sizing: border-box; font-size: var(--ce-genre); line-height: 1.3; white-space: nowrap; }
+.film-card-e .d-gt { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.film-card-e .d-f { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 3px; flex: none; align-self: flex-start; box-sizing: border-box; font-size: var(--ce-more); line-height: 1.1; white-space: nowrap; }
+.film-card-e .d-f-one { justify-content: center; height: calc(var(--ce-name) * 1.3 + 2px); }      /* a single flag is centred on the name's line (its ground is as high as the name's) */
+.film-card-e .d-f .fl { flex: none; width: var(--ce-fw); height: var(--ce-fh); }
+.film-card-e .d-fm { margin: 0; }
+.film-card-e .fl { display: inline-block; width: 14px; height: 9px; background-size: contain; background-repeat: no-repeat; background-position: center; vertical-align: -1px; }      /* WP-137: a flag's box, as story.css's .fl (the main page has no story.css) */
+.film-card-e .d-d { flex: 0 1 auto; min-width: 0; display: flex; align-items: center; gap: 4px; }      /* the director: the chair, then the text story.js chose from data-c */
+.film-card-e .p-chair { width: var(--ce-chair); height: var(--ce-chair); color: #fff; }
+.film-card-e .d-dt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.film-card-e .d-r { flex: none; white-space: nowrap; }
+/* ONE grid under the poster and the banner: row 1 = the personal stars | the Letterboxd line, row 2 = the date + arrow | the TMDB line; the poster's column first; align-items: baseline puts the two texts of a row on ONE baseline */
+.film-card-e .p-under { display: grid; grid-template-columns: var(--pw) max-content max-content max-content; column-gap: var(--ce-gap); row-gap: 2px; align-items: baseline; margin-top: 4px; white-space: nowrap; }
+.film-card-e .p-under > [data-row="1"] { grid-row: 1; }
+.film-card-e .p-under > [data-row="2"] { grid-row: 2; }
+.film-card-e .p-under > .u-p { grid-column: 1; }
+.film-card-e .p-under > .g-r { grid-column: 2; }
+.film-card-e .p-under > .g-n { grid-column: 3; }
+.film-card-e .p-under > .g-d { grid-column: 4; }
+.film-card-e .p-r1 { text-align: center; font-size: 0.9125rem; white-space: nowrap; }      /* a row wider than the poster shrinks its font (story.js fitCard), it never wraps */
+.film-card-e .p-st, .film-card-e .p-rw { color: #00C030; }      /* Letterboxd's green for the personal rating */
+.film-card-e .p-ht { color: #FF8000; }
+.film-card-e .p-st + .p-ht { margin-left: 4px; }
+.film-card-e .p-rw-solo { color: #6c757d; }
+.film-card-e .p-vn { font-size: 0.63875rem; }
+.film-card-e .p-r2 { display: flex; justify-content: center; align-items: center; gap: 4px; font-size: 0.63875rem; color: #ffffff; white-space: nowrap; }      /* the date + arrow group is centred on the poster */
+.film-card-e .p-lnk { display: inline-flex; align-items: center; flex: none; color: #58a6ff; line-height: 1; }
+.film-card-e .p-lnk .p-ico { width: var(--ce-arrow); height: var(--ce-arrow); }
+.film-card-e .p-lnk:hover, .film-card-e .p-lnk:focus-visible { color: #79c0ff; }
+.film-card-e .p-lnk:focus-visible { outline: 1px solid #58a6ff; outline-offset: 1px; border-radius: 2px; }
+.film-card-e .g-r, .film-card-e .g-n { font-variant-numeric: tabular-nums; }      /* the count and the "as of" columns of the two lines start at the same x */
+.film-card-e .g-lb { font-size: 0.75rem; color: #e9ecef; }
+.film-card-e .g-tm { font-size: 0.70rem; color: #adb5bd; }
+.film-card-e .g-n { font-size: 0.65rem; color: #adb5bd; }
+.film-card-e .p-asof { font-size: 0.58rem; color: #8b949e; font-style: italic; }
+.film-card-e .p-logo { vertical-align: -1px; margin: 0 2px; }
+.film-card-e .p-logo-lbxd { height: 15px; }
+.film-card-e .p-logo-tmdb { height: 12px; }
+/* the tag badges (the colours: .tc-N) and, behind a rule, the tracking lists' pills (.lc-N, the Oscar classes of app.css); every badge is a link to its page on Letterboxd, built when the card opens */
+.film-card-e .p-tags-in { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }      /* the box starts with the same <hr class="p-hr"> as the lists' (a divider after the rating / date grid) */
+.film-card-e .p-tag { font-size: var(--ce-tag); border-radius: 3px; padding: 1px 6px; white-space: nowrap; }
+/* WP-136 (136b): the tag logos (user, 21.12.2026). A logo alone has no ground; next to its text it sits in the badge (an icon: flush with the badge's left edge, a wordmark: padded); a wordmark that would not read on the
+   badge's fill takes the fill away (.p-tag-nofill); the IMAX family never has a ground and its "2D" / "3D" is small, flat blue, lined up with the logo's letters (story.js). Sizes: config.json > film_card > card_e > tag_logos. */
+.film-card-e .p-tl { display: block; flex: none; width: auto; }
+.film-card-e .p-tl-full { height: var(--ce-logo); }
+.film-card-e .p-tl-icon { height: var(--ce-icon); }
+.film-card-e .p-tl-mark { height: var(--ce-mark); }
+.film-card-e .p-tag-logo { display: flex; padding: 0; border-radius: 0; }
+.film-card-e .p-tag-both { display: flex; align-items: center; gap: 4px; }
+.film-card-e .p-tag-icon { padding: 0 6px 0 0; }
+.film-card-e .p-tag-mark { padding: 1px 6px 1px 5px; }
+.film-card-e .p-tag-nofill { padding: 0; border: 0; background: none; color: #adb5bd; font-weight: 400; }
+.film-card-e .p-tag-imax { display: flex; align-items: flex-start; gap: var(--ce-imxg); height: var(--ce-logo); padding: 0; border: 0; background: none; }
+.film-card-e .imx-t { display: block; font-family: 'Arial Black', 'Segoe UI Black', 'Helvetica Neue', Arial, sans-serif; font-weight: 900; font-size: var(--ce-imxt); line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; color: var(--ce-imxc); }
+.film-card-e .p-lists-in { display: flex; flex-wrap: wrap; gap: 4px; }
+.film-card-e .p-lst { font-size: var(--ce-list); font-weight: 600; white-space: nowrap; }
+.film-card-e .p-lst:not(.dt-oscar-badge) { border-radius: 3px; padding: 1px 6px; }      /* the Oscar pills keep app.css's own shape */
+.film-card-e .p-lst-nom { border: 1px solid #FFD700; }      /* a nomination reads as "Oscar" at a glance (WP-87) */
+.film-card-e .p-lst-more { align-self: center; font-size: var(--ce-list); color: #6c757d; }
+.film-card-e .p-hr { margin: 8px 0 6px; height: 0; border: 0; border-top: 1px solid #adb5bd; opacity: 0.25; }      /* the story page has no Bootstrap: its rule for <hr> is written here */
+.film-card-e a[data-slug], .film-card-e a[data-l] { cursor: pointer; }
+.film-card-e a[data-slug]:focus-visible, .film-card-e a[data-l]:focus-visible, .film-card-e .d-t:focus-visible, .film-card-e .p-pl:focus-visible { outline: 1px solid #58a6ff; outline-offset: 1px; }

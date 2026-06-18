@@ -1,0 +1,35 @@
+/* WP-141: the pop-over of the charts, in #story-card (markup: static/chart_tip.js). The rows' tags are the film card's badges, so their looks come from film_card.css; only the card's own box
+   is taken away from their wrapper. Sizes are px of the fixed composition. */
+.sc .hm-box.ct-box { font-size: 11px; line-height: 1.3; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ct-box .film-card-e.ct-chip, .hm-box .film-card-e.ct-chip { display: inline-flex; width: auto; padding: 0; border: 0; border-radius: 0; background: none; line-height: 1.25; vertical-align: middle; }
+.ct-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 17px; }
+.ct-lhead b { font-weight: 700; }
+.ct-period, .ct-sum, .ct-u, .ct-h, .ct-rank i, .ct-line span:first-child, .ct-more td, .ct-foot { color: #8b949e; }
+.ct-big { display: flex; align-items: baseline; gap: 5px; margin-top: 3px; }
+.ct-big .ct-v { font-size: 20px; line-height: 1.05; font-weight: 700; }
+.ct-rank { margin-left: auto; padding-left: 10px; }
+.ct-rank i { font-style: normal; }
+.ct-bar { height: 4px; margin: 4px 0; border-radius: 2px; background: #30363d; overflow: hidden; }
+.ct-bar > span { display: block; height: 100%; border-radius: 2px; }
+.ct-line { display: flex; justify-content: space-between; gap: 14px; }
+.ct-list { border-collapse: collapse; width: 100%; margin-top: 2px; }
+.ct-list td { padding: 1px 0; vertical-align: middle; height: 17px; }
+.ct-list td:first-child { padding-left: 5px; }
+.ct-list td.ct-n, .ct-list td.ct-p { text-align: right; padding-left: 10px; }
+.ct-list td:last-child { padding-right: 4px; }
+.ct-list tr.on td { background: rgba(255, 255, 255, 0.09); font-weight: 700; }
+.ct-list tr.on td:first-child { box-shadow: inset 2px 0 0 var(--c); }
+.ct-list tr.ct-more td { font-weight: 400; }
+.ct-foot { margin-top: 4px; padding-top: 4px; border-top: 1px solid #30363d; }
+.ct-own { display: flex; align-items: center; gap: 6px; min-height: 17px; }
+.ct-days { padding: 1px 5px; margin: 0 -5px; border-radius: 3px; }
+.ct-days.on { color: #e6edf3; font-weight: 700; background: rgba(255, 255, 255, 0.09); }
+.ct-box hr { border: 0; border-top: 1px solid #30363d; margin: 5px 0; }
+.ct-mark { display: inline-block; width: 7px; height: 7px; margin-right: 5px; border-radius: 2px; }
+.ct-stars { color: #00c030; letter-spacing: 1px; }
+.ct-mut { color: #8b949e; }
+.ct-head .ct-word { font-weight: 700; }
+/* the day box (its text is --hm-tip-px, smaller than the card's): the venue badges at its size, so that a row stays as low as it was */
+.sc .hm-box .hm-t .ct-chip { --ce-tag: 8px; --ce-logo: 11px; --ce-icon: 10.5px; --ce-mark: 8.5px; --ce-imxt: 5px; vertical-align: top; line-height: 1.1; }
+.sc .hm-box .hm-t .ct-chip .p-tag { padding-top: 0; padding-bottom: 0; }
+.sc .hm-box .hm-t .ct-chip .p-tag-both { gap: 3px; }
